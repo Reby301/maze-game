@@ -158,6 +158,27 @@
     <!-- 房間大廳主設定 -->
     <div id="roomLobbySection" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       
+      <!-- 遊戲模式切換橫幅 (跨 12 欄) -->
+      <div class="lg:col-span-12 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-lg">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">模式選擇</span>
+            <h2 class="text-sm sm:text-base font-bold text-slate-50">選擇本局遊玩模式（僅房主可切換）</h2>
+          </div>
+          <p id="modeDescText" class="text-xs text-slate-400">
+            標準合作模式：2 人起，情報組與冒險組協力抵達出口。
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-2 shrink-0">
+          <button id="modeStandardBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-sky-600 border-sky-400 text-white shadow-md">
+            標準合作模式（2人起）
+          </button>
+          <button id="modeAdvancedBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-slate-950 border-slate-700 text-slate-300 hover:border-amber-400/60">
+            進階競技模式（4人起）
+          </button>
+        </div>
+      </div>
+
       <!-- 左側：組隊大廳名單 (佔 5 欄) -->
       <div class="lg:col-span-5 bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 shadow-xl">
         <div class="space-y-4">
@@ -166,32 +187,82 @@
             <span class="text-xs text-slate-400">點擊按鈕自由切換陣營</span>
           </div>
 
-          <!-- 情報組區塊 -->
-          <div class="bg-sky-950/25 border border-sky-500/30 rounded-xl p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="text-sm font-bold text-sky-300">情報組（知曉完整地圖）</h3>
-                <p class="text-[11px] text-slate-400">每回合給出一組文字提示引導冒險組</p>
+          <!-- 標準模式：雙組分隊 -->
+          <div id="standardTeamSection" class="space-y-3">
+            <!-- 情報組區塊 -->
+            <div class="bg-sky-950/25 border border-sky-500/30 rounded-xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold text-sky-300">情報組（知曉完整地圖）</h3>
+                  <p class="text-[11px] text-slate-400">每回合給出一組文字提示引導冒險組</p>
+                </div>
+                <button id="joinIntelTeamBtn" type="button" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer shrink-0">
+                  加入情報組
+                </button>
               </div>
-              <button id="joinIntelTeamBtn" type="button" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer shrink-0">
-                加入情報組
-              </button>
+              <div id="intelTeamList" class="flex flex-wrap gap-2 min-h-[34px] pt-1"></div>
             </div>
-            <div id="intelTeamList" class="flex flex-wrap gap-2 min-h-[34px] pt-1"></div>
+
+            <!-- 冒險組區塊 -->
+            <div class="bg-purple-950/25 border border-purple-500/30 rounded-xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold text-purple-300">冒險組（空白地圖探索）</h3>
+                  <p class="text-[11px] text-slate-400">選擇鄰近文字格的空白板塊推進至出口</p>
+                </div>
+                <button id="joinAdvTeamBtn" type="button" class="bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer shrink-0">
+                  加入冒險組
+                </button>
+              </div>
+              <div id="advTeamList" class="flex flex-wrap gap-2 min-h-[34px] pt-1"></div>
+            </div>
           </div>
 
-          <!-- 冒險組區塊 -->
-          <div class="bg-purple-950/25 border border-purple-500/30 rounded-xl p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="text-sm font-bold text-purple-300">冒險組（空白地圖探索）</h3>
-                <p class="text-[11px] text-slate-400">選擇鄰近文字格的空白板塊推進至出口</p>
+          <!-- 進階競技模式：紅藍兩隊（四組位置，4人起跳） -->
+          <div id="advancedTeamSection" class="hidden space-y-3">
+            <!-- 紅隊 -->
+            <div class="bg-rose-950/25 border border-rose-500/35 rounded-xl p-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-rose-300">紅隊（左側起點 → 右上紅終點）</h3>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-400/30">先攻方</span>
               </div>
-              <button id="joinAdvTeamBtn" type="button" class="bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer shrink-0">
-                加入冒險組
-              </button>
+              <div class="bg-slate-950/60 border border-rose-500/20 rounded-lg p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-rose-200">紅隊情報組（全圖＋戰術技能）</span>
+                  <button id="joinRedIntelBtn" type="button" class="bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-md transition cursor-pointer">加入</button>
+                </div>
+                <div id="redIntelTeamList" class="flex flex-wrap gap-1.5 min-h-[26px]"></div>
+              </div>
+              <div class="bg-slate-950/60 border border-rose-500/20 rounded-lg p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-rose-200">紅隊冒險組（探索奪分）</span>
+                  <button id="joinRedAdvBtn" type="button" class="bg-rose-700 hover:bg-rose-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-md transition cursor-pointer">加入</button>
+                </div>
+                <div id="redAdvTeamList" class="flex flex-wrap gap-1.5 min-h-[26px]"></div>
+              </div>
             </div>
-            <div id="advTeamList" class="flex flex-wrap gap-2 min-h-[34px] pt-1"></div>
+
+            <!-- 藍隊 -->
+            <div class="bg-blue-950/25 border border-blue-500/35 rounded-xl p-3 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-blue-300">藍隊（右側起點 → 左下藍終點）</h3>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-200 border border-blue-400/30">後攻方</span>
+              </div>
+              <div class="bg-slate-950/60 border border-blue-500/20 rounded-lg p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-blue-200">藍隊情報組（全圖＋戰術技能）</span>
+                  <button id="joinBlueIntelBtn" type="button" class="bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-md transition cursor-pointer">加入</button>
+                </div>
+                <div id="blueIntelTeamList" class="flex flex-wrap gap-1.5 min-h-[26px]"></div>
+              </div>
+              <div class="bg-slate-950/60 border border-blue-500/20 rounded-lg p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-blue-200">藍隊冒險組（探索奪分）</span>
+                  <button id="joinBlueAdvBtn" type="button" class="bg-blue-700 hover:bg-blue-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-md transition cursor-pointer">加入</button>
+                </div>
+                <div id="blueAdvTeamList" class="flex flex-wrap gap-1.5 min-h-[26px]"></div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -270,15 +341,24 @@
         <!-- 開局三個中文名詞預覽與修改 -->
         <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-amber-300">開局貼邊三個中文名詞（可隨機抽或手動修改）</span>
+            <span id="lobbyRedWordsLabel" class="text-xs font-bold text-amber-300">開局貼邊三個中文名詞（可隨機抽或手動修改）</span>
             <button id="lobbyRandomWordsBtn" type="button" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
-              隨機抽三詞
+              隨機抽詞
             </button>
           </div>
           <div class="grid grid-cols-3 gap-2.5">
             <input id="lobbyWord0" type="text" maxlength="8" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-center font-bold text-white focus:outline-none focus:border-amber-400" />
             <input id="lobbyWord1" type="text" maxlength="8" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-center font-bold text-white focus:outline-none focus:border-amber-400" />
             <input id="lobbyWord2" type="text" maxlength="8" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-center font-bold text-white focus:outline-none focus:border-amber-400" />
+          </div>
+          <!-- 進階競技模式：藍隊獨立起點三詞 -->
+          <div id="lobbyBlueWordsWrap" class="hidden pt-2 border-t border-slate-800 space-y-2">
+            <span class="block text-xs font-bold text-blue-300">藍隊右側貼邊開局三個中文名詞</span>
+            <div class="grid grid-cols-3 gap-2.5">
+              <input id="lobbyBlueWord0" type="text" maxlength="8" class="w-full bg-slate-900 border border-blue-500/40 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-center font-bold text-white focus:outline-none focus:border-blue-400" />
+              <input id="lobbyBlueWord1" type="text" maxlength="8" class="w-full bg-slate-900 border border-blue-500/40 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-center font-bold text-white focus:outline-none focus:border-blue-400" />
+              <input id="lobbyBlueWord2" type="text" maxlength="8" class="w-full bg-slate-900 border border-blue-500/40 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-center font-bold text-white focus:outline-none focus:border-blue-400" />
+            </div>
           </div>
         </div>
       </div>
@@ -295,7 +375,7 @@
       <!-- 頂部狀態列 -->
       <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-amber-500/15 text-amber-300 border border-amber-400/35">
+          <span id="standardStepsPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-amber-500/15 text-amber-300 border border-amber-400/35">
             剩餘步數：<strong id="stepsDisplay" class="text-base">10</strong>
           </span>
           <span id="phaseBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-400/30">
@@ -316,6 +396,43 @@
         </div>
       </div>
 
+      <!-- 進階競技模式：雙隊即時積分與步數記分板 -->
+      <div id="advancedScoreboard" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div id="redScoreCard" class="bg-rose-950/35 border border-rose-500/40 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span class="text-xs sm:text-sm font-bold text-rose-200">紅隊</span>
+              <span id="redStatusTag" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-900/80 text-rose-300 border border-rose-400/30">探索中</span>
+            </div>
+            <div class="text-[11px] text-slate-300">
+              剩餘步數：<strong id="redStepsVal" class="text-amber-300">14</strong>｜技能：<span id="redSkillsVal" class="text-cyan-300">密訊0 炸彈0</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-[10px] text-rose-300/80">紅隊總分</div>
+            <div id="redScoreVal" class="text-xl font-extrabold text-rose-200 leading-none">0</div>
+          </div>
+        </div>
+
+        <div id="blueScoreCard" class="bg-blue-950/35 border border-blue-500/40 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+              <span class="text-xs sm:text-sm font-bold text-blue-200">藍隊</span>
+              <span id="blueStatusTag" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-900/80 text-blue-300 border border-blue-400/30">探索中</span>
+            </div>
+            <div class="text-[11px] text-slate-300">
+              剩餘步數：<strong id="blueStepsVal" class="text-amber-300">14</strong>｜技能：<span id="blueSkillsVal" class="text-cyan-300">密訊0 炸彈0</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-[10px] text-blue-300/80">藍隊總分</div>
+            <div id="blueScoreVal" class="text-xl font-extrabold text-blue-200 leading-none">0</div>
+          </div>
+        </div>
+      </div>
+
       <!-- 行動狀態橫幅 -->
       <div id="statusBanner" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500/10 border border-sky-400/30 text-sky-200">
         情報組正在行動
@@ -326,8 +443,8 @@
         <svg id="hexMap" viewBox="-350 -330 700 660" class="w-full h-full max-h-[620px] select-none" aria-label="六邊形遊戲地圖"></svg>
       </div>
 
-      <!-- 圖例說明 -->
-      <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-0.5">
+      <!-- 圖例說明（標準模式） -->
+      <div id="standardLegend" class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-0.5">
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
           <span class="inline-flex items-center gap-1.5"><i class="w-3 h-3 rounded bg-pink-600 inline-block"></i>出口</span>
           <span class="inline-flex items-center gap-1.5"><i class="w-3 h-3 rounded bg-emerald-600 inline-block"></i>寶藏（+2 步）</span>
@@ -337,13 +454,31 @@
         </div>
         <span class="text-[11px] text-slate-500">探索任一空白格基本消耗 1 步</span>
       </div>
+
+      <!-- 圖例說明（進階競技模式） -->
+      <div id="advancedLegend" class="hidden flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300 pt-0.5">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <span class="inline-flex items-center gap-1"><i class="w-3 h-3 rounded bg-rose-600 inline-block"></i>紅終點(+300)</span>
+          <span class="inline-flex items-center gap-1"><i class="w-3 h-3 rounded bg-blue-600 inline-block"></i>藍終點(+300)</span>
+          <span class="inline-flex items-center gap-1"><i class="w-3 h-3 rounded bg-emerald-500 inline-block"></i>小寶(+100/+1步)</span>
+          <span class="inline-flex items-center gap-1"><i class="w-3 h-3 rounded bg-teal-500 inline-block"></i>中寶(+200/+1步)</span>
+          <span class="inline-flex items-center gap-1"><i class="w-3 h-3 rounded bg-amber-500 inline-block"></i>大寶(+350/+2步)</span>
+          <span class="inline-flex items-center gap-1"><i class="w-3 h-3 rounded bg-red-600 inline-block"></i>尖刺(-2步/-50)</span>
+          <span class="inline-flex items-center gap-1"><i class="w-3 h-3 rounded bg-rose-900 inline-block"></i>詛咒(-1步/-150)</span>
+          <span class="inline-flex items-center gap-1"><i class="w-3 h-3 rounded bg-red-800 inline-block"></i>泥沼(-3步)</span>
+          <span class="inline-flex items-center gap-1"><i class="w-3 h-3 rounded bg-sky-600 inline-block"></i>增幅(密訊格+1)</span>
+          <span class="inline-flex items-center gap-1"><i class="w-3 h-3 rounded bg-orange-600 inline-block"></i>工坊(炸彈+1)</span>
+          <span class="inline-flex items-center gap-1"><i class="w-3 h-3 rounded bg-indigo-500 inline-block"></i>泉水(+3步/+50)</span>
+        </div>
+        <span class="text-[11px] text-amber-300/90">抵達己方終點 +300 分且每剩餘 1 步額外 +25 分</span>
+      </div>
     </section>
 
     <!-- 右側：隊伍名單、回合互動操作與行動紀錄 (佔 4 欄) -->
     <aside class="lg:col-span-4 bg-slate-900/85 border border-slate-800 rounded-2xl p-3.5 sm:p-5 flex flex-col gap-4 shadow-xl">
 
-      <!-- 兩組在線成員狀態 -->
-      <div class="grid grid-cols-2 gap-2.5 text-xs">
+      <!-- 兩組在線成員狀態（標準模式） -->
+      <div id="standardGameMembers" class="grid grid-cols-2 gap-2.5 text-xs">
         <div class="bg-sky-950/25 border border-sky-500/25 rounded-xl p-2.5">
           <div class="font-bold text-sky-300 mb-1">情報組</div>
           <div id="gameIntelMembersList" class="space-y-1 text-slate-200"></div>
@@ -354,12 +489,32 @@
         </div>
       </div>
 
+      <!-- 四組在線成員狀態（進階競技模式） -->
+      <div id="advancedGameMembers" class="hidden grid grid-cols-2 gap-2 text-[11px]">
+        <div class="bg-rose-950/25 border border-rose-500/30 rounded-xl p-2">
+          <div class="font-bold text-rose-300 mb-1">紅隊情報</div>
+          <div id="gameRedIntelList" class="space-y-0.5 text-slate-200"></div>
+        </div>
+        <div class="bg-rose-950/15 border border-rose-500/20 rounded-xl p-2">
+          <div class="font-bold text-rose-200 mb-1">紅隊冒險</div>
+          <div id="gameRedAdvList" class="space-y-0.5 text-slate-200"></div>
+        </div>
+        <div class="bg-blue-950/25 border border-blue-500/30 rounded-xl p-2">
+          <div class="font-bold text-blue-300 mb-1">藍隊情報</div>
+          <div id="gameBlueIntelList" class="space-y-0.5 text-slate-200"></div>
+        </div>
+        <div class="bg-blue-950/15 border border-blue-500/20 rounded-xl p-2">
+          <div class="font-bold text-blue-200 mb-1">藍隊冒險</div>
+          <div id="gameBlueAdvList" class="space-y-0.5 text-slate-200"></div>
+        </div>
+      </div>
+
       <hr class="border-slate-800" />
 
       <!-- 情報組出題面板 -->
       <div id="intelActionPanel" class="space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-sky-300">情報組出題區</h2>
+          <h2 id="intelPanelTitle" class="text-sm font-bold text-sky-300">情報組出題區</h2>
           <span id="intelLeaderTag" class="text-xs font-semibold bg-sky-500/15 text-sky-300 px-2.5 py-0.5 rounded-full border border-sky-400/30">
             本回合隊長：—
           </span>
@@ -367,6 +522,26 @@
         <p class="text-xs text-slate-400 leading-relaxed">
           情報組員皆可送出文字建議；隊長可直接點選「採用」或輸入最終決定文字後確認送出。
         </p>
+
+        <!-- 進階模式：情報組戰術技能列（額外提示格 / 埋設炸彈） -->
+        <div id="intelTacticalPanel" class="hidden bg-slate-950/85 border border-cyan-500/35 rounded-xl p-2.5 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-cyan-300">情報戰術技能（不消耗回合）</span>
+            <button id="cancelIntelToolBtn" type="button" class="hidden text-[11px] text-slate-400 hover:text-white underline cursor-pointer">取消選取</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="useExtraHintBtn" type="button" class="bg-sky-700/80 hover:bg-sky-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-1.5 px-2 rounded-lg text-[11px] transition cursor-pointer">
+              放置密訊格 (<span id="extraHintCount">0</span>)
+            </button>
+            <button id="useBombBtn" type="button" class="bg-orange-700/80 hover:bg-orange-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-1.5 px-2 rounded-lg text-[11px] transition cursor-pointer">
+              埋設炸彈 (<span id="bombCount">0</span>)
+            </button>
+          </div>
+          <div id="extraHintInputWrap" class="hidden flex gap-1.5 pt-1">
+            <input id="extraHintWordInput" type="text" maxlength="8" placeholder="輸入要放上地圖的密訊詞..." class="flex-1 min-w-0 bg-slate-900 border border-cyan-500/50 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+          <p id="intelToolStatusHint" class="hidden text-[11px] text-amber-300 leading-snug"></p>
+        </div>
 
         <div id="intelSuggestionsBox" class="bg-slate-950/75 border border-slate-800 rounded-xl p-2.5 space-y-1.5 min-h-[56px] max-h-[130px] overflow-y-auto text-xs"></div>
 
@@ -608,6 +783,7 @@
       playerName: "",
       roomCode: "",
       isHost: false,
+      intelTool: null, // null | "hint" | "bomb"
       enabledCats: new Set(Object.keys(WORD_CATEGORIES).concat(["custom"])),
       customWords: [],
       channel: null,
@@ -619,13 +795,40 @@
 
     let roomState = null;
 
-    // =========================================================================
-    // 3. 基礎輔助與詞庫管理函式
-    // =========================================================================
+    // 角色與所屬隊伍輔助函式（相容標準模式與進階競技模式）
+    function getSquadOfRole(role) {
+      if (role === "red_intel" || role === "red_adv") return "red";
+      if (role === "blue_intel" || role === "blue_adv") return "blue";
+      return null;
+    }
+
+    function isIntelRole(role) {
+      return role === "intel" || role === "red_intel" || role === "blue_intel";
+    }
+
+    function isAdvRole(role) {
+      return role === "adv" || role === "red_adv" || role === "blue_adv";
+    }
+
+    function getRoleLabel(role) {
+      const map = {
+        intel: "情報組",
+        adv: "冒險組",
+        red_intel: "紅隊情報組",
+        red_adv: "紅隊冒險組",
+        blue_intel: "藍隊情報組",
+        blue_adv: "藍隊冒險組"
+      };
+      return map[role] || "觀戰";
+    }
+
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function showToast(msg) {
@@ -862,7 +1065,13 @@
 
       const prevTeamMembers = getTeamMembers(prevTeam);
       let prevLeader = "";
-      if (prevTeam === "intel" && prevTeamMembers.length > 0) {
+      if (roomState.mode === "advanced" && roomState.teams) {
+        const sq = getSquadOfRole(prevTeam);
+        if (sq && roomState.teams[sq] && prevTeamMembers.length > 0) {
+          const idxField = isIntelRole(prevTeam) ? "intelLeaderIdx" : "advLeaderIdx";
+          prevLeader = prevTeamMembers[(roomState.teams[sq][idxField] || 0) % prevTeamMembers.length];
+        }
+      } else if (prevTeam === "intel" && prevTeamMembers.length > 0) {
         prevLeader = prevTeamMembers[roomState.intelLeaderIdx % prevTeamMembers.length];
       } else if (prevTeam === "adv" && prevTeamMembers.length > 0) {
         prevLeader = prevTeamMembers[roomState.advLeaderIdx % prevTeamMembers.length];
@@ -876,7 +1085,25 @@
       const newTeamMembers = getTeamMembers(prevTeam);
       let handoffMsg = "";
       if (roomState.screen === "game") {
-        if (newTeamMembers.length > 0) {
+        if (roomState.mode === "advanced" && roomState.teams) {
+          const sq = getSquadOfRole(prevTeam);
+          if (sq && roomState.teams[sq]) {
+            const idxField = isIntelRole(prevTeam) ? "intelLeaderIdx" : "advLeaderIdx";
+            if (newTeamMembers.length > 0) {
+              if (prevLeader === playerName) {
+                roomState.teams[sq][idxField] = (roomState.teams[sq][idxField] || 0) % newTeamMembers.length;
+                const nextLeader = newTeamMembers[roomState.teams[sq][idxField]];
+                handoffMsg = `，${getRoleLabel(prevTeam)}隊長已自動交接給 ${nextLeader}`;
+              } else {
+                const idx = newTeamMembers.indexOf(prevLeader);
+                if (idx >= 0) roomState.teams[sq][idxField] = idx;
+              }
+            } else {
+              roomState.teams[sq][idxField] = 0;
+              handoffMsg = `，目前${getRoleLabel(prevTeam)}暫無在線成員，等待重連`;
+            }
+          }
+        } else if (newTeamMembers.length > 0) {
           if (prevTeam === "intel") {
             if (prevLeader === playerName) {
               roomState.intelLeaderIdx = roomState.intelLeaderIdx % newTeamMembers.length;
@@ -914,18 +1141,24 @@
     function addOrRestorePlayerToRoom(room, pName) {
       if (!room.players) room.players = {};
       if (!room.teamHistory) room.teamHistory = {};
+      const validRoles = room.mode === "advanced"
+        ? ["red_intel", "red_adv", "blue_intel", "blue_adv"]
+        : ["intel", "adv"];
 
-      if (room.players[pName]) {
+      if (room.players[pName] && validRoles.includes(room.players[pName].team)) {
         room.players[pName].online = true;
         return room.players[pName].team;
       }
 
       let assignedTeam = room.teamHistory[pName];
-      if (assignedTeam !== "intel" && assignedTeam !== "adv") {
+      if (!validRoles.includes(assignedTeam)) {
         const allP = Object.values(room.players);
-        const intelLen = allP.filter(p => p.team === "intel").length;
-        const advLen = allP.filter(p => p.team === "adv").length;
-        assignedTeam = intelLen <= advLen ? "intel" : "adv";
+        // 分配至目前人數最少的有效角色位置
+        assignedTeam = validRoles.reduce((best, r) => {
+          const cBest = allP.filter(p => p.team === best).length;
+          const cCurr = allP.filter(p => p.team === r).length;
+          return cCurr < cBest ? r : best;
+        }, validRoles[0]);
       }
 
       room.players[pName] = {
@@ -938,7 +1171,13 @@
       const membersAfterJoin = Object.values(room.players)
         .filter(p => p.team === assignedTeam)
         .map(p => p.name);
-      if (assignedTeam === "intel" && membersAfterJoin.length > 0) {
+      if (room.mode === "advanced" && room.teams) {
+        const sq = getSquadOfRole(assignedTeam);
+        if (sq && room.teams[sq] && membersAfterJoin.length > 0) {
+          const idxField = isIntelRole(assignedTeam) ? "intelLeaderIdx" : "advLeaderIdx";
+          room.teams[sq][idxField] = (room.teams[sq][idxField] || 0) % membersAfterJoin.length;
+        }
+      } else if (assignedTeam === "intel" && membersAfterJoin.length > 0) {
         room.intelLeaderIdx = (room.intelLeaderIdx || 0) % membersAfterJoin.length;
       } else if (assignedTeam === "adv" && membersAfterJoin.length > 0) {
         room.advLeaderIdx = (room.advLeaderIdx || 0) % membersAfterJoin.length;
@@ -968,8 +1207,8 @@
               localState.clientPeerMap.set(conn.peer, pName);
               const team = addOrRestorePlayerToRoom(roomState, pName);
               if (roomState.screen === "game") {
-                appendRoomLog(roomState, `${pName} 加入了房間（${team === "intel" ? "情報組" : "冒險組"}）。`);
-              }
+        appendRoomLog(roomState, `${pName} 加入了房間（${getRoleLabel(team)}）。`);
+      }
               saveRoomToStore(roomState);
               try {
                 conn.send({ type: "HOST_STATE_SYNC", state: roomState });
@@ -1408,6 +1647,271 @@
       );
     }
 
+    // 進階競技模式：雙隊不同起點、不同終點、多階寶藏、多效陷阱與戰術板塊生成
+    function generateAdvancedHexMapForRoom(room) {
+      const radius = Number(room.radius) || 4;
+      const coords = [];
+      for (let q = -radius; q <= radius; q++) {
+        const r1 = Math.max(-radius, -q - radius);
+        const r2 = Math.min(radius, -q + radius);
+        for (let r = r1; r <= r2; r++) {
+          coords.push({ q, r });
+        }
+      }
+      const coordMap = new Map(coords.map(c => [keyOf(c.q, c.r), c]));
+
+      // 紅隊起點（左側貼邊相鄰三格）與紅隊終點（右上最遠角落）
+      const redStarterCoords = [
+        { q: -radius, r: 0 },
+        { q: -radius, r: 1 },
+        { q: -radius, r: 2 }
+      ];
+      const redStarterKeys = redStarterCoords.map(c => keyOf(c.q, c.r));
+      const redGoalKey = keyOf(radius, -radius);
+
+      // 藍隊起點（右側貼邊相鄰三格）與藍隊終點（左下最遠角落）
+      const blueStarterCoords = [
+        { q: radius, r: 0 },
+        { q: radius, r: -1 },
+        { q: radius, r: -2 }
+      ];
+      const blueStarterKeys = blueStarterCoords.map(c => keyOf(c.q, c.r));
+      const blueGoalKey = keyOf(-radius, radius);
+
+      const allReserved = new Set([...redStarterKeys, ...blueStarterKeys, redGoalKey, blueGoalKey]);
+
+      const redWords = Array.isArray(room.starterWords) && room.starterWords.length === 3
+        ? room.starterWords
+        : pickRandomWordsFromActivePool(3);
+      let blueWords = Array.isArray(room.starterWordsBlue) && room.starterWordsBlue.length === 3
+        ? room.starterWordsBlue
+        : pickRandomWordsFromActivePool(6).filter(w => !redWords.includes(w)).slice(0, 3);
+      while (blueWords.length < 3) blueWords.push(`藍詞${blueWords.length + 1}`);
+      room.starterWords = redWords;
+      room.starterWordsBlue = blueWords;
+
+      const fillableKeys = coords.map(c => keyOf(c.q, c.r)).filter(k => !allReserved.has(k));
+      const nFill = fillableKeys.length;
+
+      // 依地圖大小決定寶藏、戰術板塊與陷阱數量
+      const treasureSCount = Math.max(2, Math.round(nFill * 0.08));
+      const treasureMCount = Math.max(2, Math.round(nFill * 0.07));
+      const treasureLCount = Math.max(2, Math.round(nFill * 0.06));
+      const totalTreasures = treasureSCount + treasureMCount + treasureLCount;
+
+      const hintCount = Math.max(2, Math.round(nFill * 0.06));
+      const bombCount = Math.max(2, Math.round(nFill * 0.06));
+      const springCount = Math.max(1, Math.round(nFill * 0.04));
+      const totalSpecials = hintCount + bombCount + springCount;
+
+      const trapSpikeCount = Math.max(3, Math.round(nFill * 0.11));
+      const trapCurseCount = Math.max(3, Math.round(nFill * 0.09));
+      const trapSwampCount = Math.max(2, Math.round(nFill * 0.07));
+      const totalTraps = trapSpikeCount + trapCurseCount + trapSwampCount;
+
+      const minTreasureSpacing = radius >= 4 ? 2 : 2;
+      let validTiles = null;
+
+      function isTrapType(t) {
+        return t === "trap_spike" || t === "trap_curse" || t === "trap_swamp";
+      }
+
+      function hasSafeAdvPath(startKeys, goalKey, enemyGoalKey, tileMap) {
+        const queue = startKeys.map(k => [k]);
+        const visited = new Set(startKeys);
+        while (queue.length > 0) {
+          const path = queue.shift();
+          const curr = path[path.length - 1];
+          if (curr === goalKey) return path;
+          const t = tileMap.get(curr);
+          if (!t) continue;
+          for (const n of getNeighbors(t.q, t.r)) {
+            const nk = keyOf(n.q, n.r);
+            const nt = tileMap.get(nk);
+            if (nt && !visited.has(nk) && nk !== enemyGoalKey && !isTrapType(nt.type)) {
+              visited.add(nk);
+              queue.push([...path, nk]);
+            }
+          }
+        }
+        return null;
+      }
+
+      for (let attempt = 0; attempt < 500; attempt++) {
+        const chosenTreasures = pickSpreadOutTiles(fillableKeys, totalTreasures, coordMap, minTreasureSpacing);
+        const usedSet = new Set(chosenTreasures);
+
+        const specialCandidates = fillableKeys.filter(k => !usedSet.has(k));
+        const chosenSpecials = pickSpreadOutTiles(specialCandidates, totalSpecials, coordMap, 2);
+        chosenSpecials.forEach(k => usedSet.add(k));
+
+        const trapCandidates = fillableKeys.filter(k => !usedSet.has(k)).sort(() => Math.random() - 0.5);
+        const chosenTraps = trapCandidates.slice(0, totalTraps);
+
+        const typeAssignment = new Map();
+        chosenTreasures.forEach((k, idx) => {
+          if (idx < treasureLCount) typeAssignment.set(k, "treasure_l");
+          else if (idx < treasureLCount + treasureMCount) typeAssignment.set(k, "treasure_m");
+          else typeAssignment.set(k, "treasure_s");
+        });
+        chosenSpecials.forEach((k, idx) => {
+          if (idx < hintCount) typeAssignment.set(k, "special_hint");
+          else if (idx < hintCount + bombCount) typeAssignment.set(k, "special_bomb");
+          else typeAssignment.set(k, "special_spring");
+        });
+        chosenTraps.forEach((k, idx) => {
+          if (idx < trapSpikeCount) typeAssignment.set(k, "trap_spike");
+          else if (idx < trapSpikeCount + trapCurseCount) typeAssignment.set(k, "trap_curse");
+          else typeAssignment.set(k, "trap_swamp");
+        });
+
+        const tileSpecs = {
+          treasure_s: { delta: 1, points: 100 },
+          treasure_m: { delta: 1, points: 200 },
+          treasure_l: { delta: 2, points: 350 },
+          trap_spike: { delta: -2, points: -50 },
+          trap_curse: { delta: -1, points: -150 },
+          trap_swamp: { delta: -3, points: 0 },
+          special_hint: { delta: -1, points: 50 },
+          special_bomb: { delta: -1, points: 50 },
+          special_spring: { delta: 3, points: 50 },
+          normal: { delta: -1, points: 0 }
+        };
+
+        const candidateTiles = coords.map(c => {
+          const k = keyOf(c.q, c.r);
+          let type = "normal";
+          let delta = -1;
+          let points = 0;
+          let word = "";
+          let revealed = false;
+          let exploredBy = [];
+          let starterTeam = null;
+
+          if (k === redGoalKey) {
+            type = "goal_red";
+            delta = -1;
+            points = 300;
+          } else if (k === blueGoalKey) {
+            type = "goal_blue";
+            delta = -1;
+            points = 300;
+          } else if (redStarterKeys.includes(k)) {
+            type = "normal";
+            delta = 0;
+            word = redWords[redStarterKeys.indexOf(k)];
+            revealed = true;
+            exploredBy = ["red"];
+            starterTeam = "red";
+          } else if (blueStarterKeys.includes(k)) {
+            type = "normal";
+            delta = 0;
+            word = blueWords[blueStarterKeys.indexOf(k)];
+            revealed = true;
+            exploredBy = ["blue"];
+            starterTeam = "blue";
+          } else {
+            type = typeAssignment.get(k) || "normal";
+            const sp = tileSpecs[type] || tileSpecs.normal;
+            delta = sp.delta;
+            points = sp.points;
+          }
+
+          return {
+            key: k,
+            q: c.q,
+            r: c.r,
+            type,
+            delta,
+            points,
+            word,
+            revealed,
+            exploredBy,
+            starterTeam,
+            teamHints: {},
+            bombs: []
+          };
+        });
+
+        const cmap = new Map(candidateTiles.map(t => [t.key, t]));
+        const redSafe = hasSafeAdvPath(redStarterKeys, redGoalKey, blueGoalKey, cmap);
+        const blueSafe = hasSafeAdvPath(blueStarterKeys, blueGoalKey, redGoalKey, cmap);
+        if (redSafe && blueSafe) {
+          validTiles = candidateTiles;
+          break;
+        }
+      }
+
+      if (!validTiles) {
+        validTiles = coords.map(c => {
+          const k = keyOf(c.q, c.r);
+          const isRedS = redStarterKeys.includes(k);
+          const isBlueS = blueStarterKeys.includes(k);
+          return {
+            key: k,
+            q: c.q,
+            r: c.r,
+            type: k === redGoalKey ? "goal_red" : k === blueGoalKey ? "goal_blue" : "normal",
+            delta: isRedS || isBlueS ? 0 : -1,
+            points: k === redGoalKey || k === blueGoalKey ? 300 : 0,
+            word: isRedS ? redWords[redStarterKeys.indexOf(k)] : isBlueS ? blueWords[blueStarterKeys.indexOf(k)] : "",
+            revealed: isRedS || isBlueS,
+            exploredBy: isRedS ? ["red"] : isBlueS ? ["blue"] : [],
+            starterTeam: isRedS ? "red" : isBlueS ? "blue" : null,
+            teamHints: {},
+            bombs: []
+          };
+        });
+      }
+
+      // 在約 20% 普通格中均勻放置預設黃字詞語錨點
+      const tileMap = new Map(validTiles.map(t => [t.key, t]));
+      const normalKeys = validTiles
+        .filter(t => t.type === "normal" && !t.starterTeam)
+        .map(t => t.key);
+      const extraCount = Math.max(2, Math.round(normalKeys.length * 0.25));
+      const extraWordKeys = pickSpreadOutTiles(normalKeys, extraCount, coordMap, 2);
+
+      const usedStarterWords = new Set([...redWords, ...blueWords]);
+      let wordPool = getActiveWordPool().filter(w => !usedStarterWords.has(w));
+      if (wordPool.length < extraWordKeys.length) {
+        wordPool = Object.values(WORD_CATEGORIES).flatMap(c => c.words).filter(w => !usedStarterWords.has(w));
+      }
+      const shuffledWords = [...new Set(wordPool)].sort(() => Math.random() - 0.5);
+      extraWordKeys.forEach((k, idx) => {
+        const t = tileMap.get(k);
+        if (t && shuffledWords[idx]) {
+          t.word = shuffledWords[idx];
+          t.isPresetWord = true;
+        }
+      });
+
+      const initSteps = radius * 2 + 6;
+      room.tiles = validTiles;
+      room.startKey = "";
+      room.goalKey = "";
+      room.starterKeys = [...redStarterKeys, ...blueStarterKeys];
+      room.starterKeysByTeam = { red: redStarterKeys, blue: blueStarterKeys };
+      room.goalKeys = { red: redGoalKey, blue: blueGoalKey };
+      room.activeTeam = "red";
+      room.phase = "intel";
+      room.outcome = null;
+      room.winnerText = "";
+      room.intelSuggestions = [];
+      room.pendingWord = "";
+      room.advChoices = {};
+      room.teams = {
+        red: { steps: initSteps, score: 0, finished: false, eliminated: false, extraHints: 0, bombs: 0, intelLeaderIdx: 0, advLeaderIdx: 0 },
+        blue: { steps: initSteps, score: 0, finished: false, eliminated: false, extraHints: 0, bombs: 0, intelLeaderIdx: 0, advLeaderIdx: 0 }
+      };
+      room.screen = "game";
+
+      appendRoomLog(
+        room,
+        `【進階競技對決】地圖生成完畢（${validTiles.length} 格｜每隊初始 ${initSteps} 步）！紅隊起點「${redWords.join("、")}」，藍隊起點「${blueWords.join("、")}」。雙方已確保無陷阱安全路線，紅隊先攻！`
+      );
+    }
+
     function appendRoomLog(room, text) {
       if (!room.logs) room.logs = [];
       const time = new Date().toLocaleTimeString("zh-TW", { hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -1442,6 +1946,31 @@
     function getSelectableBlankKeys() {
       if (!roomState || !roomState.tiles) return new Set();
       const tileMap = new Map(roomState.tiles.map(t => [t.key, t]));
+
+      if (roomState.mode === "advanced") {
+        const activeTeam = roomState.activeTeam || "red";
+        const enemyTeam = activeTeam === "red" ? "blue" : "red";
+        const enemyGoalKey = roomState.goalKeys ? roomState.goalKeys[enemyTeam] : "";
+        const myExploredKeys = roomState.tiles
+          .filter(t => Array.isArray(t.exploredBy) && t.exploredBy.includes(activeTeam))
+          .map(t => t.key);
+
+        const valid = new Set();
+        for (const ek of myExploredKeys) {
+          const et = tileMap.get(ek);
+          if (!et) continue;
+          for (const n of getNeighbors(et.q, et.r)) {
+            const nk = keyOf(n.q, n.r);
+            const nt = tileMap.get(nk);
+            const alreadyMine = nt && Array.isArray(nt.exploredBy) && nt.exploredBy.includes(activeTeam);
+            if (nt && !alreadyMine && nk !== enemyGoalKey) {
+              valid.add(nk);
+            }
+          }
+        }
+        return valid;
+      }
+
       const starterSet = new Set(roomState.starterKeys || []);
       // 僅限「開局三格」與「已被冒險組探索揭曉（revealed === true）的格子」作為探索延伸起點
       const exploredKeys = roomState.tiles
@@ -1464,25 +1993,109 @@
       return valid;
     }
 
+    function getIntelToolTargetKeys() {
+      if (!roomState || roomState.mode !== "advanced" || !roomState.tiles || !localState.intelTool) return new Set();
+      const activeTeam = roomState.activeTeam || "red";
+      const goalVals = roomState.goalKeys ? Object.values(roomState.goalKeys) : [];
+      const valid = new Set();
+      for (const t of roomState.tiles) {
+        if (t.revealed || t.starterTeam || goalVals.includes(t.key)) continue;
+        if (localState.intelTool === "bomb" && Array.isArray(t.bombs) && t.bombs.includes(activeTeam)) continue;
+        valid.add(t.key);
+      }
+      return valid;
+    }
+
     function handleHexClick(tile) {
-      if (!roomState || roomState.screen !== "game" || roomState.phase !== "adv") return;
+      if (!roomState || roomState.screen !== "game") return;
       const me = roomState.players ? roomState.players[localState.playerName] : null;
-      if (!me || me.team !== "adv") {
+      if (!me) return;
+
+      // 進階模式：情報組隊長點擊地圖使用「額外密訊格」或「埋設炸彈」
+      if (roomState.mode === "advanced" && roomState.phase === "intel" && localState.intelTool) {
+        const activeTeam = roomState.activeTeam || "red";
+        const intelRole = `${activeTeam}_intel`;
+        const members = getTeamMembers(intelRole);
+        const leader = members.length > 0 ? members[(roomState.teams[activeTeam].intelLeaderIdx || 0) % members.length] : "";
+        if (me.team !== intelRole || localState.playerName !== leader) {
+          showToast("只有當回合情報組隊長可以施放戰術技能！");
+          return;
+        }
+        const validTargets = getIntelToolTargetKeys();
+        if (!validTargets.has(tile.key)) {
+          showToast("只能選擇未探索、非起點且非終點的格子！");
+          return;
+        }
+
+        const teamObj = roomState.teams[activeTeam];
+        const teamLabel = activeTeam === "red" ? "紅隊" : "藍隊";
+        if (localState.intelTool === "hint") {
+          if ((teamObj.extraHints || 0) <= 0) return;
+          const wordInp = document.getElementById("extraHintWordInput");
+          const hintWord = (wordInp ? wordInp.value : "").trim();
+          if (!hintWord) {
+            showToast("請先輸入要放置在該格的密訊提示詞！");
+            if (wordInp) wordInp.focus();
+            return;
+          }
+          if (!tile.teamHints) tile.teamHints = {};
+          tile.teamHints[activeTeam] = hintWord;
+          teamObj.extraHints -= 1;
+          if (wordInp) wordInp.value = "";
+          localState.intelTool = null;
+          appendRoomLog(roomState, `【戰術技能】${teamLabel}情報隊長 ${leader} 在地圖 (${tile.q},${tile.r}) 放置了專屬密訊格！`);
+          saveRoomToStore(roomState);
+          renderAll();
+          showToast(`已成功在 (${tile.q},${tile.r}) 放置密訊詞「${hintWord}」！`);
+          return;
+        } else if (localState.intelTool === "bomb") {
+          if ((teamObj.bombs || 0) <= 0) return;
+          if (!Array.isArray(tile.bombs)) tile.bombs = [];
+          tile.bombs.push(activeTeam);
+          teamObj.bombs -= 1;
+          localState.intelTool = null;
+          appendRoomLog(roomState, `【戰術技能】${teamLabel}情報組悄悄在迷宮某處埋下了一顆干擾炸彈！`);
+          saveRoomToStore(roomState);
+          renderAll();
+          showToast(`已在 (${tile.q},${tile.r}) 埋設干擾炸彈（僅己方情報組可見）！`);
+          return;
+        }
+      }
+
+      if (roomState.phase !== "adv") return;
+
+      if (roomState.mode === "advanced") {
+        const activeTeam = roomState.activeTeam || "red";
+        const requiredRole = `${activeTeam}_adv`;
+        const teamLabel = activeTeam === "red" ? "紅隊" : "藍隊";
+        if (me.team !== requiredRole) {
+          showToast(`目前是${teamLabel}冒險組回合，請等待${teamLabel}冒險組行動！`);
+          return;
+        }
+      } else if (me.team !== "adv") {
         showToast("目前是冒險組回合，只有冒險組可以選擇探索格子！");
         return;
       }
 
       const selectable = getSelectableBlankKeys();
       if (!selectable.has(tile.key)) {
-        showToast("只能選擇「開局三格」或「已探索格子」的相鄰未探索格！");
+        showToast("只能選擇「己方開局三格」或「己方已探索格子」的相鄰格！");
         return;
       }
 
       if (!roomState.advChoices) roomState.advChoices = {};
       roomState.advChoices[localState.playerName] = tile.key;
 
-      const advMembers = getTeamMembers("adv");
-      const leader = advMembers.length > 0 ? advMembers[roomState.advLeaderIdx % advMembers.length] : "";
+      let leader = "";
+      if (roomState.mode === "advanced") {
+        const activeTeam = roomState.activeTeam || "red";
+        const advMembers = getTeamMembers(`${activeTeam}_adv`);
+        leader = advMembers.length > 0 ? advMembers[(roomState.teams[activeTeam].advLeaderIdx || 0) % advMembers.length] : "";
+      } else {
+        const advMembers = getTeamMembers("adv");
+        leader = advMembers.length > 0 ? advMembers[roomState.advLeaderIdx % advMembers.length] : "";
+      }
+
       if (localState.playerName === leader) {
         appendRoomLog(roomState, `冒險隊長 ${leader} 將目標格選為 (${tile.q},${tile.r})。`);
       } else {
@@ -1536,29 +2149,81 @@
 
     function renderLobby() {
       document.getElementById("lobbyMyNameTag").textContent = `玩家ID：${localState.playerName}`;
+      const isAdvMode = roomState.mode === "advanced";
       const allPlayers = Object.values(roomState.players || {});
-      document.getElementById("lobbyRoomStatus").textContent = `房間 ${roomState.roomCode}｜目前線上共 ${allPlayers.length} 人`;
+      document.getElementById("lobbyRoomStatus").textContent = `房間 ${roomState.roomCode}｜${isAdvMode ? "進階競技模式" : "標準合作模式"}｜線上共 ${allPlayers.length} 人`;
 
-      const intelList = document.getElementById("intelTeamList");
-      const advList = document.getElementById("advTeamList");
-      const intelPlayers = allPlayers.filter(p => p.team === "intel");
-      const advPlayers = allPlayers.filter(p => p.team === "adv");
+      const amIHost = localState.isHost || (roomState.hostName && roomState.hostName === localState.playerName);
+      const modeStdBtn = document.getElementById("modeStandardBtn");
+      const modeAdvBtn = document.getElementById("modeAdvancedBtn");
+      const modeDesc = document.getElementById("modeDescText");
 
-      intelList.innerHTML = intelPlayers.length === 0
-        ? `<span class="text-xs text-slate-500">尚無成員</span>`
-        : intelPlayers.map(p => `
-            <span class="inline-flex items-center gap-1.5 bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-semibold px-2.5 py-1 rounded-lg">
-              ${escapeHtml(p.name)}${p.name === localState.playerName ? "（你）" : ""}
-            </span>
-          `).join("");
+      if (isAdvMode) {
+        modeAdvBtn.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-amber-600 border-amber-400 text-white shadow-md";
+        modeStdBtn.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-slate-950 border-slate-700 text-slate-300 hover:border-sky-400/60";
+        modeDesc.textContent = "進階競技模式（4人起）：紅藍雙隊不同起點與終點，爭奪多階寶藏、閃避多效陷阱，觸發情報密訊格與埋設炸彈，在步數內奪取最高分並抵達終點！";
+      } else {
+        modeStdBtn.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-sky-600 border-sky-400 text-white shadow-md";
+        modeAdvBtn.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-slate-950 border-slate-700 text-slate-300 hover:border-amber-400/60";
+        modeDesc.textContent = "標準合作模式（2人起）：情報組與冒險組協力探索六邊形迷宮並抵達出口。";
+      }
+      modeStdBtn.disabled = !amIHost;
+      modeAdvBtn.disabled = !amIHost;
 
-      advList.innerHTML = advPlayers.length === 0
-        ? `<span class="text-xs text-slate-500">尚無成員</span>`
-        : advPlayers.map(p => `
-            <span class="inline-flex items-center gap-1.5 bg-purple-500/20 border border-purple-400/40 text-purple-200 text-xs font-semibold px-2.5 py-1 rounded-lg">
-              ${escapeHtml(p.name)}${p.name === localState.playerName ? "（你）" : ""}
-            </span>
-          `).join("");
+      const stdTeamSec = document.getElementById("standardTeamSection");
+      const advTeamSec = document.getElementById("advancedTeamSection");
+      const blueWordsWrap = document.getElementById("lobbyBlueWordsWrap");
+      const redWordsLabel = document.getElementById("lobbyRedWordsLabel");
+
+      function renderChips(players, colorClasses) {
+        if (players.length === 0) return `<span class="text-xs text-slate-500">尚無成員</span>`;
+        return players.map(p => `
+          <span class="inline-flex items-center gap-1.5 ${colorClasses} text-xs font-semibold px-2.5 py-1 rounded-lg">
+            ${escapeHtml(p.name)}${p.name === localState.playerName ? "（你）" : ""}
+          </span>
+        `).join("");
+      }
+
+      let hasEnoughPlayers = false;
+      if (isAdvMode) {
+        stdTeamSec.classList.add("hidden");
+        advTeamSec.classList.remove("hidden");
+        blueWordsWrap.classList.remove("hidden");
+        redWordsLabel.textContent = "紅隊左側貼邊開局三個中文名詞";
+
+        const rIntel = allPlayers.filter(p => p.team === "red_intel");
+        const rAdv = allPlayers.filter(p => p.team === "red_adv");
+        const bIntel = allPlayers.filter(p => p.team === "blue_intel");
+        const bAdv = allPlayers.filter(p => p.team === "blue_adv");
+
+        document.getElementById("redIntelTeamList").innerHTML = renderChips(rIntel, "bg-rose-500/20 border border-rose-400/40 text-rose-200");
+        document.getElementById("redAdvTeamList").innerHTML = renderChips(rAdv, "bg-rose-600/20 border border-rose-400/35 text-rose-100");
+        document.getElementById("blueIntelTeamList").innerHTML = renderChips(bIntel, "bg-blue-500/20 border border-blue-400/40 text-blue-200");
+        document.getElementById("blueAdvTeamList").innerHTML = renderChips(bAdv, "bg-blue-600/20 border border-blue-400/35 text-blue-100");
+
+        hasEnoughPlayers = rIntel.length > 0 && rAdv.length > 0 && bIntel.length > 0 && bAdv.length > 0;
+
+        if (Array.isArray(roomState.starterWordsBlue)) {
+          for (let i = 0; i < 3; i++) {
+            const inp = document.getElementById(`lobbyBlueWord${i}`);
+            if (inp && document.activeElement !== inp) {
+              inp.value = roomState.starterWordsBlue[i] || "";
+            }
+          }
+        }
+      } else {
+        stdTeamSec.classList.remove("hidden");
+        advTeamSec.classList.add("hidden");
+        blueWordsWrap.classList.add("hidden");
+        redWordsLabel.textContent = "開局貼邊三個中文名詞（可隨機抽或手動修改）";
+
+        const intelPlayers = allPlayers.filter(p => p.team === "intel");
+        const advPlayers = allPlayers.filter(p => p.team === "adv");
+        document.getElementById("intelTeamList").innerHTML = renderChips(intelPlayers, "bg-sky-500/20 border border-sky-400/40 text-sky-200");
+        document.getElementById("advTeamList").innerHTML = renderChips(advPlayers, "bg-purple-500/20 border border-purple-400/40 text-purple-200");
+
+        hasEnoughPlayers = intelPlayers.length > 0 && advPlayers.length > 0;
+      }
 
       const radiusSelect = document.getElementById("mapRadiusSelect");
       if (radiusSelect && String(roomState.radius)) {
@@ -1576,40 +2241,247 @@
 
       const startBtn = document.getElementById("startGameBtn");
       const startHint = document.getElementById("startGameHint");
-      const amIHost = localState.isHost || (roomState.hostName && roomState.hostName === localState.playerName);
-      const hasEnoughPlayers = intelPlayers.length > 0 && advPlayers.length > 0;
 
       if (!amIHost) {
         startBtn.disabled = true;
         startBtn.textContent = `等待房主（${roomState.hostName || "房主"}）開始遊戲...`;
         if (startHint) {
-          startHint.textContent = "僅房主可以按下開局按鈕；你仍可自由切換情報組或冒險組。";
+          startHint.textContent = "僅房主可以按下開局按鈕；你仍可自由切換陣營。";
         }
       } else {
         startBtn.disabled = !hasEnoughPlayers;
-        startBtn.textContent = "確認分組與設定，進入遊戲";
+        startBtn.textContent = isAdvMode ? "確認雙隊分組，開始進階競技！" : "確認分組與設定，進入遊戲";
         if (startHint) {
-          startHint.textContent = "需兩組各有至少 1 名玩家即可由房主開局；開始後所有人同步進入棋盤。";
+          startHint.textContent = isAdvMode
+            ? "進階競技模式需 4 人起跳：紅藍兩隊的情報組與冒險組皆須至少 1 人即可由房主開局。"
+            : "需兩組各有至少 1 名玩家即可由房主開局；開始後所有人同步進入棋盤。";
         }
       }
     }
 
     function renderGame() {
+      const isAdvMode = roomState.mode === "advanced";
       const me = roomState.players ? roomState.players[localState.playerName] : null;
       const myTeam = me ? me.team : "spectator";
-      const isIntel = myTeam === "intel";
+      const mySquad = getSquadOfRole(myTeam);
+      const isIntel = isIntelRole(myTeam);
 
       const identityBadge = document.getElementById("myIdentityBadge");
-      if (myTeam === "intel") {
-        identityBadge.textContent = `你的身份：${localState.playerName}（情報組）`;
-        identityBadge.className = "text-xs font-bold px-3 py-1.5 rounded-xl bg-sky-950/80 border border-sky-500/40 text-sky-300";
-      } else if (myTeam === "adv") {
-        identityBadge.textContent = `你的身份：${localState.playerName}（冒險組）`;
-        identityBadge.className = "text-xs font-bold px-3 py-1.5 rounded-xl bg-purple-950/80 border border-purple-500/40 text-purple-300";
-      } else {
-        identityBadge.textContent = `你的身份：${localState.playerName}（觀戰）`;
-        identityBadge.className = "text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300";
+      const idStyleMap = {
+        intel: "bg-sky-950/80 border-sky-500/40 text-sky-300",
+        adv: "bg-purple-950/80 border-purple-500/40 text-purple-300",
+        red_intel: "bg-rose-950/85 border-rose-500/50 text-rose-200",
+        red_adv: "bg-rose-950/60 border-rose-400/40 text-rose-100",
+        blue_intel: "bg-blue-950/85 border-blue-500/50 text-blue-200",
+        blue_adv: "bg-blue-950/60 border-blue-400/40 text-blue-100"
+      };
+      identityBadge.textContent = `你的身份：${localState.playerName}（${getRoleLabel(myTeam)}）`;
+      identityBadge.className = `text-xs font-bold px-3 py-1.5 rounded-xl border ${idStyleMap[myTeam] || "bg-slate-800 border-slate-700 text-slate-300"}`;
+
+      // 切換標準／進階專屬 UI 區塊
+      document.getElementById("standardStepsPill").classList.toggle("hidden", isAdvMode);
+      document.getElementById("advancedScoreboard").classList.toggle("hidden", !isAdvMode);
+      document.getElementById("standardLegend").classList.toggle("hidden", isAdvMode);
+      document.getElementById("advancedLegend").classList.toggle("hidden", !isAdvMode);
+      document.getElementById("standardGameMembers").classList.toggle("hidden", isAdvMode);
+      document.getElementById("advancedGameMembers").classList.toggle("hidden", !isAdvMode);
+
+      const phaseBadge = document.getElementById("phaseBadge");
+      const leaderDisplay = document.getElementById("leaderDisplay");
+      const banner = document.getElementById("statusBanner");
+      const intelPanel = document.getElementById("intelActionPanel");
+      const advPanel = document.getElementById("advActionPanel");
+      const waitBox = document.getElementById("waitingNoticeBox");
+      const tacticalPanel = document.getElementById("intelTacticalPanel");
+
+      if (isAdvMode) {
+        const tRed = roomState.teams.red;
+        const tBlue = roomState.teams.blue;
+        const activeTeam = roomState.activeTeam || "red";
+        const activeTeamLabel = activeTeam === "red" ? "紅隊" : "藍隊";
+
+        document.getElementById("redScoreVal").textContent = tRed.score;
+        document.getElementById("redStepsVal").textContent = tRed.steps;
+        document.getElementById("redSkillsVal").textContent = `密訊${tRed.extraHints || 0} 炸彈${tRed.bombs || 0}`;
+        document.getElementById("redStatusTag").textContent = tRed.finished ? "已抵達終點" : tRed.eliminated ? "步數耗盡" : (activeTeam === "red" && roomState.phase !== "ended" ? "行動中" : "待機");
+
+        document.getElementById("blueScoreVal").textContent = tBlue.score;
+        document.getElementById("blueStepsVal").textContent = tBlue.steps;
+        document.getElementById("blueSkillsVal").textContent = `密訊${tBlue.extraHints || 0} 炸彈${tBlue.bombs || 0}`;
+        document.getElementById("blueStatusTag").textContent = tBlue.finished ? "已抵達終點" : tBlue.eliminated ? "步數耗盡" : (activeTeam === "blue" && roomState.phase !== "ended" ? "行動中" : "待機");
+
+        document.getElementById("redScoreCard").classList.toggle("ring-2", activeTeam === "red" && roomState.phase !== "ended");
+        document.getElementById("redScoreCard").classList.toggle("ring-rose-400", activeTeam === "red" && roomState.phase !== "ended");
+        document.getElementById("blueScoreCard").classList.toggle("ring-2", activeTeam === "blue" && roomState.phase !== "ended");
+        document.getElementById("blueScoreCard").classList.toggle("ring-blue-400", activeTeam === "blue" && roomState.phase !== "ended");
+
+        const rIntelM = getTeamMembers("red_intel");
+        const rAdvM = getTeamMembers("red_adv");
+        const bIntelM = getTeamMembers("blue_intel");
+        const bAdvM = getTeamMembers("blue_adv");
+
+        const rIntelL = rIntelM.length ? rIntelM[(tRed.intelLeaderIdx || 0) % rIntelM.length] : "—";
+        const rAdvL = rAdvM.length ? rAdvM[(tRed.advLeaderIdx || 0) % rAdvM.length] : "—";
+        const bIntelL = bIntelM.length ? bIntelM[(tBlue.intelLeaderIdx || 0) % bIntelM.length] : "—";
+        const bAdvL = bAdvM.length ? bAdvM[(tBlue.advLeaderIdx || 0) % bAdvM.length] : "—";
+
+        const fmtMembers = (arr, leaderName, isActiveTurn) => arr.map(m => `
+          <div class="truncate">${escapeHtml(m)}${isActiveTurn && m === leaderName ? " <span class='text-amber-300 font-bold'>[隊長]</span>" : ""}</div>
+        `).join("") || `<span class="text-slate-500">無</span>`;
+
+        document.getElementById("gameRedIntelList").innerHTML = fmtMembers(rIntelM, rIntelL, activeTeam === "red" && roomState.phase === "intel");
+        document.getElementById("gameRedAdvList").innerHTML = fmtMembers(rAdvM, rAdvL, activeTeam === "red" && roomState.phase === "adv");
+        document.getElementById("gameBlueIntelList").innerHTML = fmtMembers(bIntelM, bIntelL, activeTeam === "blue" && roomState.phase === "intel");
+        document.getElementById("gameBlueAdvList").innerHTML = fmtMembers(bAdvM, bAdvL, activeTeam === "blue" && roomState.phase === "adv");
+
+        const currIntelLeader = activeTeam === "red" ? rIntelL : bIntelL;
+        const currAdvLeader = activeTeam === "red" ? rAdvL : bAdvL;
+        const currAdvMembers = activeTeam === "red" ? rAdvM : bAdvM;
+
+        if (roomState.phase === "ended") {
+          localState.intelTool = null;
+          phaseBadge.textContent = "競技結算";
+          phaseBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40";
+          leaderDisplay.textContent = `紅隊 ${tRed.score} 分 vs 藍隊 ${tBlue.score} 分`;
+          intelPanel.classList.add("hidden");
+          advPanel.classList.add("hidden");
+          waitBox.classList.remove("hidden");
+          banner.className = "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500/20 border border-emerald-400/50 text-emerald-200";
+          banner.textContent = roomState.winnerText || "競技結束！";
+          waitBox.textContent = `${roomState.winnerText || "競技已結束"}｜紅隊 ${tRed.score} 分（${tRed.finished ? "已抵終點" : "未抵終點"}）vs 藍隊 ${tBlue.score} 分（${tBlue.finished ? "已抵終點" : "未抵終點"}）。可點擊「重新生成地圖」再戰一局！`;
+        } else if (roomState.phase === "intel") {
+          const isRedTurn = activeTeam === "red";
+          phaseBadge.textContent = `${activeTeamLabel}情報回合`;
+          phaseBadge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border ${isRedTurn ? "bg-rose-500/20 text-rose-200 border-rose-400/40" : "bg-blue-500/20 text-blue-200 border-blue-400/40"}`;
+          leaderDisplay.textContent = `${activeTeamLabel}情報隊長：${currIntelLeader}`;
+          banner.className = `px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border ${isRedTurn ? "bg-rose-500/15 border-rose-400/35 text-rose-200" : "bg-blue-500/15 border-blue-400/35 text-blue-200"}`;
+          banner.textContent = `${activeTeamLabel}情報組正在行動`;
+
+          if (myTeam === `${activeTeam}_intel`) {
+            intelPanel.classList.remove("hidden");
+            advPanel.classList.add("hidden");
+            waitBox.classList.add("hidden");
+            document.getElementById("intelPanelTitle").textContent = `${activeTeamLabel}情報組出題區`;
+            document.getElementById("intelLeaderTag").textContent = `本回合隊長：${currIntelLeader}`;
+
+            const suggestions = roomState.intelSuggestions || [];
+            const amILeader = localState.playerName === currIntelLeader;
+            const sugBox = document.getElementById("intelSuggestionsBox");
+            if (suggestions.length === 0) {
+              sugBox.innerHTML = `<span class="text-slate-500">尚無隊員建議文字；隊長可直接輸入並確認送出。</span>`;
+            } else {
+              sugBox.innerHTML = suggestions.map((s, idx) => `
+                <div class="flex items-center justify-between gap-2 py-1 border-b border-slate-800/80 last:border-none">
+                  <span><strong class="text-sky-300">${escapeHtml(s.member)}</strong>：${escapeHtml(s.text)}</span>
+                  ${amILeader ? `<button type="button" data-adopt-idx="${idx}" class="bg-sky-700 hover:bg-sky-600 text-white text-[11px] px-2 py-0.5 rounded cursor-pointer">採用</button>` : ""}
+                </div>
+              `).join("");
+              if (amILeader) {
+                sugBox.querySelectorAll("button[data-adopt-idx]").forEach(btn => {
+                  btn.addEventListener("click", () => {
+                    const item = suggestions[Number(btn.dataset.adoptIdx)];
+                    if (item) document.getElementById("intelFinalInput").value = item.text;
+                  });
+                });
+              }
+            }
+
+            document.getElementById("intelLeaderControls").classList.toggle("hidden", !amILeader);
+
+            // 情報戰術技能列（額外密訊格 & 埋設炸彈）
+            const activeTeamObj = roomState.teams[activeTeam];
+            tacticalPanel.classList.remove("hidden");
+            document.getElementById("extraHintCount").textContent = activeTeamObj.extraHints || 0;
+            document.getElementById("bombCount").textContent = activeTeamObj.bombs || 0;
+            const hintBtn = document.getElementById("useExtraHintBtn");
+            const bombBtn = document.getElementById("useBombBtn");
+            hintBtn.disabled = !amILeader || (activeTeamObj.extraHints || 0) <= 0;
+            bombBtn.disabled = !amILeader || (activeTeamObj.bombs || 0) <= 0;
+
+            const hintWrap = document.getElementById("extraHintInputWrap");
+            const cancelBtn = document.getElementById("cancelIntelToolBtn");
+            const toolHint = document.getElementById("intelToolStatusHint");
+            if (localState.intelTool === "hint" && amILeader) {
+              hintWrap.classList.remove("hidden");
+              cancelBtn.classList.remove("hidden");
+              toolHint.classList.remove("hidden");
+              toolHint.textContent = "請輸入密訊詞，再點擊地圖上發亮的未探索格放置專屬密訊！";
+            } else if (localState.intelTool === "bomb" && amILeader) {
+              hintWrap.classList.add("hidden");
+              cancelBtn.classList.remove("hidden");
+              toolHint.classList.remove("hidden");
+              toolHint.textContent = "請點擊地圖上發亮的未探索格埋設隱藏炸彈（敵隊踩中扣2步與150分，己方+100分）！";
+            } else {
+              hintWrap.classList.add("hidden");
+              cancelBtn.classList.add("hidden");
+              toolHint.classList.add("hidden");
+            }
+          } else {
+            localState.intelTool = null;
+            intelPanel.classList.add("hidden");
+            advPanel.classList.add("hidden");
+            waitBox.classList.remove("hidden");
+            waitBox.textContent = `目前正在等待${activeTeamLabel}情報組（隊長：${currIntelLeader}）思考提示與戰術行動...`;
+          }
+        } else if (roomState.phase === "adv") {
+          localState.intelTool = null;
+          const isRedTurn = activeTeam === "red";
+          phaseBadge.textContent = `${activeTeamLabel}冒險回合`;
+          phaseBadge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold border ${isRedTurn ? "bg-rose-500/25 text-rose-100 border-rose-400/50" : "bg-blue-500/25 text-blue-100 border-blue-400/50"}`;
+          leaderDisplay.textContent = `${activeTeamLabel}冒險隊長：${currAdvLeader}`;
+          banner.className = `px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border ${isRedTurn ? "bg-rose-500/15 border-rose-400/40 text-rose-100" : "bg-blue-500/15 border-blue-400/40 text-blue-100"}`;
+          banner.textContent = `${activeTeamLabel}冒險組正在行動｜情報文字：「${roomState.pendingWord}」`;
+
+          if (myTeam === `${activeTeam}_adv`) {
+            intelPanel.classList.add("hidden");
+            advPanel.classList.remove("hidden");
+            waitBox.classList.add("hidden");
+            document.getElementById("advLeaderTag").textContent = `本回合隊長：${currAdvLeader}`;
+            document.getElementById("pendingWordHint").textContent = roomState.pendingWord || "—";
+
+            const tileMap = new Map((roomState.tiles || []).map(t => [t.key, t]));
+            const choices = roomState.advChoices || {};
+            document.getElementById("advChoicesBox").innerHTML = currAdvMembers.map(m => {
+              const chosenKey = choices[m];
+              const chosenTile = chosenKey ? tileMap.get(chosenKey) : null;
+              const label = chosenTile ? `(${chosenTile.q}, ${chosenTile.r})` : "尚未點選格子";
+              const leaderMark = m === currAdvLeader ? " <span class='text-amber-300 font-bold'>[隊長]</span>" : "";
+              return `
+                <div class="flex items-center justify-between py-1 border-b border-slate-800/80 last:border-none">
+                  <span><strong>${escapeHtml(m)}</strong>${leaderMark}</span>
+                  <span class="text-amber-200 font-semibold">${label}</span>
+                </div>
+              `;
+            }).join("");
+
+            const confirmBtn = document.getElementById("confirmAdvExploreBtn");
+            const amILeader = localState.playerName === currAdvLeader;
+            if (amILeader) {
+              confirmBtn.classList.remove("hidden");
+              confirmBtn.disabled = !choices[currAdvLeader];
+            } else {
+              confirmBtn.classList.add("hidden");
+            }
+          } else {
+            intelPanel.classList.add("hidden");
+            advPanel.classList.add("hidden");
+            waitBox.classList.remove("hidden");
+            waitBox.textContent = `${activeTeamLabel}情報文字「${roomState.pendingWord}」已送出，等待${activeTeamLabel}冒險組（隊長：${currAdvLeader}）探索...`;
+          }
+        }
+
+        const logBox = document.getElementById("logBox");
+        logBox.innerHTML = (roomState.logs || []).map(line => `
+          <div class="pb-1.5 border-b border-slate-800/70 last:border-none leading-relaxed">${escapeHtml(line)}</div>
+        `).join("");
+
+        renderHexMap(isIntel || roomState.phase === "ended", mySquad, isIntel);
+        return;
       }
+
+      // ===== 標準合作模式渲染 =====
+      tacticalPanel.classList.add("hidden");
+      document.getElementById("intelPanelTitle").textContent = "情報組出題區";
 
       const intelMembers = getTeamMembers("intel");
       const advMembers = getTeamMembers("adv");
@@ -1625,13 +2497,6 @@
       `).join("") || `<span class="text-slate-500">無</span>`;
 
       document.getElementById("stepsDisplay").textContent = roomState.steps;
-
-      const phaseBadge = document.getElementById("phaseBadge");
-      const leaderDisplay = document.getElementById("leaderDisplay");
-      const banner = document.getElementById("statusBanner");
-      const intelPanel = document.getElementById("intelActionPanel");
-      const advPanel = document.getElementById("advActionPanel");
-      const waitBox = document.getElementById("waitingNoticeBox");
 
       if (roomState.phase === "ended") {
         phaseBadge.textContent = "遊戲結束";
@@ -1750,17 +2615,20 @@
         <div class="pb-1.5 border-b border-slate-800/70 last:border-none leading-relaxed">${escapeHtml(line)}</div>
       `).join("");
 
-      renderHexMap(isIntel || roomState.phase === "ended");
+      renderHexMap(isIntel || roomState.phase === "ended", null, isIntel);
     }
 
-    function renderHexMap(showFullIntel) {
+    function renderHexMap(showFullIntel, mySquad = null, isIntelViewer = false) {
       const svg = document.getElementById("hexMap");
       if (!svg || !roomState || !roomState.tiles) return;
       svg.innerHTML = "";
 
+      const isAdvMode = roomState.mode === "advanced";
       const radius = Number(roomState.radius) || 3;
       const hexSize = radius === 3 ? 42 : radius === 4 ? 33 : 27;
-      const selectableKeys = roomState.phase === "adv" ? getSelectableBlankKeys() : new Set();
+      const selectableKeys = roomState.phase === "adv"
+        ? getSelectableBlankKeys()
+        : (isAdvMode && roomState.phase === "intel" && localState.intelTool ? getIntelToolTargetKeys() : new Set());
       const chosenKeys = new Set(Object.values(roomState.advChoices || {}));
 
       function axialToPixel(q, r) {
@@ -1783,18 +2651,46 @@
       function tileFillColor(tile) {
         const canSeeKind = showFullIntel || tile.revealed;
         if (!canSeeKind) return "#1e293b";
+        if (tile.starterTeam === "red") return "#881337";
+        if (tile.starterTeam === "blue") return "#1e3a8a";
         switch (tile.type) {
           case "goal": return "#db2777";
+          case "goal_red": return "#e11d48";
+          case "goal_blue": return "#2563eb";
           case "trap": return "#dc2626";
+          case "trap_spike": return "#dc2626";
+          case "trap_curse": return "#9f1239";
+          case "trap_swamp": return "#991b1b";
           case "treasure": return "#059669";
+          case "treasure_s": return "#10b981";
+          case "treasure_m": return "#0d9488";
+          case "treasure_l": return "#d97706";
+          case "special_hint": return "#0284c7";
+          case "special_bomb": return "#ea580c";
+          case "special_spring": return "#6366f1";
           default: return "#475569";
         }
       }
 
+      const advKindShortMap = {
+        goal_red: "紅終點",
+        goal_blue: "藍終點",
+        treasure_s: "小寶+100",
+        treasure_m: "中寶+200",
+        treasure_l: "大寶+350",
+        trap_spike: "尖刺-2步",
+        trap_curse: "詛咒-150",
+        trap_swamp: "泥沼-3步",
+        special_hint: "密訊增幅",
+        special_bomb: "炸彈工坊",
+        special_spring: "泉水+3步",
+        normal: "普通"
+      };
+
       for (const tile of roomState.tiles) {
         const { x, y } = axialToPixel(tile.q, tile.r);
         const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        const isSelectable = roomState.phase === "adv" && selectableKeys.has(tile.key);
+        const isSelectable = selectableKeys.has(tile.key);
         g.setAttribute("class", `hex-group ${isSelectable ? "hex-selectable" : ""}`);
 
         const poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
@@ -1802,7 +2698,7 @@
         poly.setAttribute("class", "hex-poly");
         poly.setAttribute("fill", tileFillColor(tile));
         if (!showFullIntel && !tile.revealed) {
-          poly.setAttribute("fill-opacity", "0.82");
+          poly.setAttribute("fill-opacity", "0.84");
         }
         g.appendChild(poly);
 
@@ -1810,29 +2706,77 @@
           const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle");
           ring.setAttribute("cx", x);
           ring.setAttribute("cy", y - hexSize * 0.48);
-          ring.setAttribute("r", 6);
+          ring.setAttribute("r", 5.5);
           ring.setAttribute("fill", "#facc15");
           g.appendChild(ring);
         }
 
+        // 進階模式：顯示紅／藍隊已探索路徑標記點
+        if (isAdvMode && Array.isArray(tile.exploredBy) && tile.exploredBy.length > 0) {
+          if (tile.exploredBy.includes("red")) {
+            const dotR = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            dotR.setAttribute("cx", x - hexSize * 0.32);
+            dotR.setAttribute("cy", y + hexSize * 0.45);
+            dotR.setAttribute("r", 4);
+            dotR.setAttribute("fill", "#fb7185");
+            dotR.setAttribute("stroke", "#ffffff");
+            dotR.setAttribute("stroke-width", "1");
+            g.appendChild(dotR);
+          }
+          if (tile.exploredBy.includes("blue")) {
+            const dotB = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            dotB.setAttribute("cx", x + hexSize * 0.32);
+            dotB.setAttribute("cy", y + hexSize * 0.45);
+            dotB.setAttribute("r", 4);
+            dotB.setAttribute("fill", "#60a5fa");
+            dotB.setAttribute("stroke", "#ffffff");
+            dotB.setAttribute("stroke-width", "1");
+            g.appendChild(dotB);
+          }
+        }
+
+        // 進階模式：己方情報組（或賽後）可見已埋設炸彈圖示
+        const hasMyBomb = isAdvMode && Array.isArray(tile.bombs) && (
+          (isIntelViewer && mySquad && tile.bombs.includes(mySquad)) ||
+          (roomState.phase === "ended" && tile.bombs.length > 0)
+        );
+        if (hasMyBomb) {
+          const bombIcon = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          bombIcon.setAttribute("x", x + hexSize * 0.34);
+          bombIcon.setAttribute("y", y - hexSize * 0.25);
+          bombIcon.setAttribute("text-anchor", "middle");
+          bombIcon.setAttribute("font-size", radius >= 4 ? "10" : "12");
+          bombIcon.textContent = "💣";
+          g.appendChild(bombIcon);
+        }
+
         const isStarterTile = (roomState.starterKeys || []).includes(tile.key);
         const isPresetExtraTile = Boolean(tile.isPresetWord && !isStarterTile);
+        const mySecretHint = isAdvMode && !tile.revealed && mySquad && tile.teamHints && tile.teamHints[mySquad]
+          ? tile.teamHints[mySquad]
+          : "";
 
         const topLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
         topLabel.setAttribute("x", x);
-        topLabel.setAttribute("y", tile.word ? y - 3 : y + 4);
+        topLabel.setAttribute("y", (tile.word || mySecretHint) ? y - 3 : y + 4);
         topLabel.setAttribute("text-anchor", "middle");
-        topLabel.setAttribute("fill", isPresetExtraTile ? "#fde047" : "#ffffff");
+        topLabel.setAttribute("fill", mySecretHint ? "#67e8f9" : isPresetExtraTile ? "#fde047" : "#ffffff");
         topLabel.setAttribute("font-weight", "700");
 
         let displayText = "";
-        if (tile.key === roomState.goalKey && (showFullIntel || tile.revealed)) {
+        if (!isAdvMode && tile.key === roomState.goalKey && (showFullIntel || tile.revealed)) {
           displayText = tile.word ? `終·${tile.word}` : "出口";
+        } else if (mySecretHint) {
+          displayText = mySecretHint;
         } else if (tile.word) {
           displayText = tile.word;
         } else if (showFullIntel) {
-          const mapName = { trap: "陷阱-2", treasure: "+2寶藏", normal: "普通", goal: "出口" };
-          displayText = mapName[tile.type] || "";
+          if (isAdvMode) {
+            displayText = advKindShortMap[tile.type] || "";
+          } else {
+            const mapName = { trap: "陷阱-2", treasure: "+2寶藏", normal: "普通", goal: "出口" };
+            displayText = mapName[tile.type] || "";
+          }
         } else {
           displayText = isSelectable ? "可選" : "";
         }
@@ -1844,15 +2788,35 @@
         topLabel.textContent = displayText;
         g.appendChild(topLabel);
 
-        if (tile.word && (showFullIntel || tile.revealed) && !isStarterTile && !(tile.isPresetWord && !tile.revealed)) {
+        if (mySecretHint) {
+          const subLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          subLabel.setAttribute("x", x);
+          subLabel.setAttribute("y", y + (radius >= 4 ? 10 : 13));
+          subLabel.setAttribute("text-anchor", "middle");
+          subLabel.setAttribute("fill", "#a5f3fc");
+          subLabel.setAttribute("font-size", radius >= 4 ? "7.5" : "9");
+          subLabel.textContent = "[己方密訊]";
+          g.appendChild(subLabel);
+        } else if (tile.word && (showFullIntel || tile.revealed) && !isStarterTile && !(tile.isPresetWord && !tile.revealed)) {
           const subLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
           subLabel.setAttribute("x", x);
           subLabel.setAttribute("y", y + (radius >= 4 ? 10 : 13));
           subLabel.setAttribute("text-anchor", "middle");
           subLabel.setAttribute("fill", "#fde68a");
-          subLabel.setAttribute("font-size", radius >= 4 ? "8" : "9.5");
-          const kindShort = { trap: "陷阱-2", treasure: "寶藏+2", normal: "普通", goal: "出口" }[tile.type] || "";
+          subLabel.setAttribute("font-size", radius >= 4 ? "7.5" : "9");
+          const kindShort = isAdvMode
+            ? (advKindShortMap[tile.type] || "")
+            : ({ trap: "陷阱-2", treasure: "寶藏+2", normal: "普通", goal: "出口" }[tile.type] || "");
           subLabel.textContent = `[${kindShort}]`;
+          g.appendChild(subLabel);
+        } else if (isAdvMode && tile.starterTeam) {
+          const subLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          subLabel.setAttribute("x", x);
+          subLabel.setAttribute("y", y + (radius >= 4 ? 10 : 13));
+          subLabel.setAttribute("text-anchor", "middle");
+          subLabel.setAttribute("fill", tile.starterTeam === "red" ? "#fda4af" : "#93c5fd");
+          subLabel.setAttribute("font-size", radius >= 4 ? "7.5" : "9");
+          subLabel.textContent = tile.starterTeam === "red" ? "[紅起點]" : "[藍起點]";
           g.appendChild(subLabel);
         }
 
@@ -1872,14 +2836,15 @@
       const code = generateRoomCode();
       localState.roomCode = code;
       localState.isHost = true;
-
-      const initialWords = pickRandomWordsFromActivePool(3);
+      const initialWords = pickRandomWordsFromActivePool(6);
       const newRoom = {
         roomCode: code,
         hostName: name,
+        mode: "standard",
         screen: "lobby",
         radius: 3,
-        starterWords: initialWords,
+        starterWords: initialWords.slice(0, 3),
+        starterWordsBlue: initialWords.slice(3, 6),
         players: {
           [name]: { name, team: "intel", online: true }
         },
@@ -1995,66 +2960,118 @@
 
     document.getElementById("joinIntelTeamBtn").addEventListener("click", () => switchMyTeam("intel"));
     document.getElementById("joinAdvTeamBtn").addEventListener("click", () => switchMyTeam("adv"));
+    document.getElementById("joinRedIntelBtn").addEventListener("click", () => switchMyTeam("red_intel"));
+    document.getElementById("joinRedAdvBtn").addEventListener("click", () => switchMyTeam("red_adv"));
+    document.getElementById("joinBlueIntelBtn").addEventListener("click", () => switchMyTeam("blue_intel"));
+    document.getElementById("joinBlueAdvBtn").addEventListener("click", () => switchMyTeam("blue_adv"));
 
-    document.getElementById("mapRadiusSelect").addEventListener("change", (e) => {
+    function switchRoomMode(targetMode) {
       if (!roomState) return;
-      roomState.radius = Number(e.target.value);
+      const amIHost = localState.isHost || (roomState.hostName && roomState.hostName === localState.playerName);
+      if (!amIHost) {
+        showToast("只有房主可以切換遊戲模式！");
+        return;
+      }
+      if (roomState.mode === targetMode) return;
+      roomState.mode = targetMode;
+      const playersArr = Object.values(roomState.players || {});
+
+      if (targetMode === "advanced") {
+        // 進階模式預設推薦使用大型 61 格地圖以便雙隊展開攻防
+        if (Number(roomState.radius) < 4) roomState.radius = 4;
+        if (!Array.isArray(roomState.starterWordsBlue) || roomState.starterWordsBlue.length !== 3) {
+          roomState.starterWordsBlue = pickRandomWordsFromActivePool(6)
+            .filter(w => !(roomState.starterWords || []).includes(w))
+            .slice(0, 3);
+        }
+        const roles = ["red_intel", "red_adv", "blue_intel", "blue_adv"];
+        playersArr.forEach((p, i) => {
+          const newRole = roles[i % roles.length];
+          p.team = newRole;
+          if (!roomState.teamHistory) roomState.teamHistory = {};
+          roomState.teamHistory[p.name] = newRole;
+        });
+        showToast("已切換為【進階競技模式（4人起｜雙隊對決）】，請分配紅藍兩隊！");
+      } else {
+        playersArr.forEach(p => {
+          const newRole = isIntelRole(p.team) ? "intel" : "adv";
+          p.team = newRole;
+          if (!roomState.teamHistory) roomState.teamHistory = {};
+          roomState.teamHistory[p.name] = newRole;
+        });
+        showToast("已切換回【標準合作模式（2人起）】！");
+      }
+
       saveRoomToStore(roomState);
-    });
+      renderAll();
+    }
+
+    document.getElementById("modeStandardBtn").addEventListener("click", () => switchRoomMode("standard"));
+    document.getElementById("modeAdvancedBtn").addEventListener("click", () => switchRoomMode("advanced"));
 
     document.getElementById("selectAllCatsBtn").addEventListener("click", () => {
-      Object.keys(WORD_CATEGORIES).forEach(k => localState.enabledCats.add(k));
-      localState.enabledCats.add("custom");
+      localState.enabledCats = new Set(Object.keys(WORD_CATEGORIES).concat(["custom"]));
       saveCustomPreferences();
       renderCategoryControls();
     });
 
     document.getElementById("clearAllCatsBtn").addEventListener("click", () => {
-      localState.enabledCats.clear();
+      localState.enabledCats = new Set();
       saveCustomPreferences();
       renderCategoryControls();
     });
 
     document.getElementById("importCustomWordsBtn").addEventListener("click", () => {
-      const box = document.getElementById("batchCustomInput");
-      const raw = box.value.trim();
+      const inp = document.getElementById("batchCustomInput");
+      const raw = (inp ? inp.value : "").trim();
       if (!raw) return;
-      const items = raw
-        .split(/[,，、\s\n\r\t]+/)
-        .map(s => s.trim())
-        .filter(s => s.length > 0 && s.length <= 10);
-
-      if (items.length === 0) {
-        showToast("未偵測到有效詞語（單詞上限 10 字）");
-        return;
-      }
-
-      const merged = new Set([...localState.customWords, ...items]);
-      localState.customWords = [...merged];
+      const tokens = raw.split(/[\s,，、;；\n\r]+/).map(s => s.trim()).filter(Boolean);
+      localState.customWords = [...new Set([...localState.customWords, ...tokens])];
       localState.enabledCats.add("custom");
-      box.value = "";
+      if (inp) inp.value = "";
       saveCustomPreferences();
       renderCategoryControls();
-      showToast(`已成功匯入 ${items.length} 個詞語！`);
+      showToast(`已匯入詞彙，目前共有 ${localState.customWords.length} 個自訂詞`);
     });
 
     document.getElementById("clearCustomWordsBtn").addEventListener("click", () => {
       localState.customWords = [];
       saveCustomPreferences();
       renderCategoryControls();
-      showToast("已清空本機自訂詞庫");
+      showToast("已清空自訂詞庫");
+    });
+
+    document.getElementById("mapRadiusSelect").addEventListener("change", (e) => {
+      if (!roomState) return;
+      roomState.radius = Number(e.target.value) || 3;
+      saveRoomToStore(roomState);
     });
 
     document.getElementById("lobbyRandomWordsBtn").addEventListener("click", () => {
-      const words = pickRandomWordsFromActivePool(3);
-      words.forEach((w, i) => {
+      const isAdvMode = roomState && roomState.mode === "advanced";
+      const words = pickRandomWordsFromActivePool(isAdvMode ? 6 : 3);
+      const redWords = words.slice(0, 3);
+      redWords.forEach((w, i) => {
         document.getElementById(`lobbyWord${i}`).value = w;
       });
-      if (roomState) {
-        roomState.starterWords = words;
-        saveRoomToStore(roomState);
+      if (isAdvMode) {
+        const blueWords = words.slice(3, 6);
+        blueWords.forEach((w, i) => {
+          document.getElementById(`lobbyBlueWord${i}`).value = w;
+        });
+        if (roomState) {
+          roomState.starterWords = redWords;
+          roomState.starterWordsBlue = blueWords;
+          saveRoomToStore(roomState);
+        }
+        showToast(`已抽出紅隊「${redWords.join("、")}」與藍隊「${blueWords.join("、")}」`);
+      } else {
+        if (roomState) {
+          roomState.starterWords = redWords;
+          saveRoomToStore(roomState);
+        }
+        showToast(`已抽出新三詞：${redWords.join("、")}`);
       }
-      showToast(`已抽出新三詞：${words.join("、")}`);
     });
 
     [0, 1, 2].forEach(idx => {
@@ -2062,6 +3079,12 @@
         if (!roomState) return;
         if (!Array.isArray(roomState.starterWords)) roomState.starterWords = ["", "", ""];
         roomState.starterWords[idx] = e.target.value.trim();
+        saveRoomToStore(roomState);
+      });
+      document.getElementById(`lobbyBlueWord${idx}`).addEventListener("input", (e) => {
+        if (!roomState) return;
+        if (!Array.isArray(roomState.starterWordsBlue)) roomState.starterWordsBlue = ["", "", ""];
+        roomState.starterWordsBlue[idx] = e.target.value.trim();
         saveRoomToStore(roomState);
       });
     });
@@ -2076,7 +3099,14 @@
       const words = [0, 1, 2].map(i => document.getElementById(`lobbyWord${i}`).value.trim() || `詞語${i + 1}`);
       roomState.starterWords = words;
       roomState.radius = Number(document.getElementById("mapRadiusSelect").value);
-      generateHexMapForRoom(roomState);
+
+      if (roomState.mode === "advanced") {
+        const blueWords = [0, 1, 2].map(i => document.getElementById(`lobbyBlueWord${i}`).value.trim() || `藍詞${i + 1}`);
+        roomState.starterWordsBlue = blueWords;
+        generateAdvancedHexMapForRoom(roomState);
+      } else {
+        generateHexMapForRoom(roomState);
+      }
       saveRoomToStore(roomState);
       renderAll();
     });
@@ -2086,10 +3116,33 @@
       if (!Array.isArray(roomState.starterWords) || roomState.starterWords.length !== 3) {
         roomState.starterWords = pickRandomWordsFromActivePool(3);
       }
-      generateHexMapForRoom(roomState);
-      saveRoomToStore(roomState);
+      if (roomState.mode === "advanced") {
+        generateAdvancedHexMapForRoom(roomState);
+        saveRoomToStore(roomState);
+        renderAll();
+        showToast("已保留雙方開局詞彙並重新生成進階競技地圖！");
+      } else {
+        generateHexMapForRoom(roomState);
+        saveRoomToStore(roomState);
+        renderAll();
+        showToast(`已保留初始詞彙「${roomState.starterWords.join("、")}」並重新生成迷宮！`);
+      }
+    });
+
+    // 進階模式：情報組戰術技能按鈕監聽
+    document.getElementById("useExtraHintBtn").addEventListener("click", () => {
+      localState.intelTool = localState.intelTool === "hint" ? null : "hint";
       renderAll();
-      showToast(`已保留初始詞彙「${roomState.starterWords.join("、")}」並重新生成迷宮！`);
+    });
+
+    document.getElementById("useBombBtn").addEventListener("click", () => {
+      localState.intelTool = localState.intelTool === "bomb" ? null : "bomb";
+      renderAll();
+    });
+
+    document.getElementById("cancelIntelToolBtn").addEventListener("click", () => {
+      localState.intelTool = null;
+      renderAll();
     });
 
     document.getElementById("addIntelSuggestionBtn").addEventListener("click", () => {
@@ -2115,6 +3168,28 @@
         return;
       }
 
+      localState.intelTool = null;
+
+      if (roomState.mode === "advanced") {
+        const activeTeam = roomState.activeTeam || "red";
+        const teamLabel = activeTeam === "red" ? "紅隊" : "藍隊";
+        const intelMembers = getTeamMembers(`${activeTeam}_intel`);
+        const teamObj = roomState.teams[activeTeam];
+        const leader = intelMembers.length > 0 ? intelMembers[(teamObj.intelLeaderIdx || 0) % intelMembers.length] : localState.playerName;
+
+        roomState.pendingWord = word;
+        roomState.intelSuggestions = [];
+        teamObj.intelLeaderIdx = ((teamObj.intelLeaderIdx || 0) + 1) % Math.max(1, intelMembers.length);
+        roomState.phase = "adv";
+        roomState.advChoices = {};
+        input.value = "";
+
+        appendRoomLog(roomState, `${teamLabel}情報隊長 ${leader} 確認送出文字「${word}」，輪到${teamLabel}冒險組探索。`);
+        saveRoomToStore(roomState);
+        renderAll();
+        return;
+      }
+
       const intelMembers = getTeamMembers("intel");
       const leader = intelMembers.length > 0 ? intelMembers[roomState.intelLeaderIdx % intelMembers.length] : localState.playerName;
 
@@ -2132,6 +3207,128 @@
 
     document.getElementById("confirmAdvExploreBtn").addEventListener("click", () => {
       if (!roomState || roomState.phase !== "adv") return;
+
+      // ===== 進階競技模式：雙隊探索結算、特殊效果、炸彈引爆與勝負判定 =====
+      if (roomState.mode === "advanced") {
+        const activeTeam = roomState.activeTeam || "red";
+        const enemyTeam = activeTeam === "red" ? "blue" : "red";
+        const teamLabel = activeTeam === "red" ? "紅隊" : "藍隊";
+        const enemyLabel = enemyTeam === "red" ? "紅隊" : "藍隊";
+        const teamObj = roomState.teams[activeTeam];
+        const enemyObj = roomState.teams[enemyTeam];
+
+        const advMembers = getTeamMembers(`${activeTeam}_adv`);
+        const leader = advMembers.length > 0 ? advMembers[(teamObj.advLeaderIdx || 0) % advMembers.length] : localState.playerName;
+        const targetKey = (roomState.advChoices || {})[leader];
+        if (!targetKey) return;
+
+        const tile = (roomState.tiles || []).find(t => t.key === targetKey);
+        if (!tile) return;
+
+        if (!Array.isArray(tile.exploredBy)) tile.exploredBy = [];
+        const wasAlreadyRevealed = Boolean(tile.revealed);
+
+        if (!wasAlreadyRevealed) {
+          const hadPresetWord = tile.isPresetWord && tile.word;
+          tile.word = hadPresetWord ? `${tile.word}／${roomState.pendingWord}` : roomState.pendingWord;
+          tile.revealed = true;
+          teamObj.steps += tile.delta;
+          teamObj.score += (tile.points || 0);
+
+          let effectNote = "";
+          if (tile.type === "special_hint") {
+            teamObj.extraHints = (teamObj.extraHints || 0) + 1;
+            effectNote = "，獲得【情報密訊格 +1】";
+          } else if (tile.type === "special_bomb") {
+            teamObj.bombs = (teamObj.bombs || 0) + 1;
+            effectNote = "，獲得【干擾炸彈 +1】";
+          } else if (tile.type === "special_spring") {
+            effectNote = "，步數 +3、分數 +50";
+          } else if (tile.type === "treasure_s" || tile.type === "treasure_m" || tile.type === "treasure_l") {
+            effectNote = `，奪得寶藏 +${tile.points} 分、步數 +${tile.delta}`;
+          } else if (tile.type === "trap_spike" || tile.type === "trap_curse" || tile.type === "trap_swamp") {
+            effectNote = `，觸發陷阱（步數 ${tile.delta}${tile.points < 0 ? `、分數 ${tile.points}` : ""}）`;
+          }
+
+          // 檢查是否踩中敵方情報組預埋的干擾炸彈
+          if (Array.isArray(tile.bombs) && tile.bombs.includes(enemyTeam)) {
+            tile.bombs = tile.bombs.filter(b => b !== enemyTeam);
+            teamObj.steps -= 2;
+            teamObj.score -= 150;
+            enemyObj.score += 100;
+            effectNote += `；💥 踩中${enemyLabel}預埋炸彈！（${teamLabel} 額外 -2 步與 -150 分，${enemyLabel} +100 分）`;
+          }
+
+          appendRoomLog(
+            roomState,
+            `${teamLabel}冒險隊長 ${leader} 探索 (${tile.q},${tile.r}) 放上「${roomState.pendingWord}」${effectNote}｜目前 ${teamObj.score} 分、剩餘 ${Math.max(0, teamObj.steps)} 步。`
+          );
+        } else {
+          // 該格先前已被敵方開過：消耗 1 步借道推進，不重複觸發資源或陷阱
+          teamObj.steps -= 1;
+          appendRoomLog(
+            roomState,
+            `${teamLabel}冒險隊長 ${leader} 借道通過已探索格 (${tile.q},${tile.r})（消耗 1 步）｜目前 ${teamObj.score} 分、剩餘 ${Math.max(0, teamObj.steps)} 步。`
+          );
+        }
+
+        if (!tile.exploredBy.includes(activeTeam)) {
+          tile.exploredBy.push(activeTeam);
+        }
+
+        // 抵達己方終點或步數歸零判定
+        if (tile.key === roomState.goalKeys[activeTeam] && teamObj.steps >= 0) {
+          const stepBonus = teamObj.steps * 25;
+          teamObj.score += stepBonus;
+          teamObj.finished = true;
+          appendRoomLog(
+            roomState,
+            `🏁 ${teamLabel}成功抵達己方終點！獲得完賽 +300 分與剩餘步數獎勵 +${stepBonus} 分，總分 ${teamObj.score} 分！`
+          );
+        } else if (teamObj.steps <= 0) {
+          teamObj.steps = 0;
+          teamObj.eliminated = true;
+          appendRoomLog(roomState, `⚠️ ${teamLabel}步數耗盡，未能抵達終點（最終結算 ${teamObj.score} 分）。`);
+        }
+
+        roomState.pendingWord = "";
+        roomState.advChoices = {};
+        teamObj.advLeaderIdx = ((teamObj.advLeaderIdx || 0) + 1) % Math.max(1, advMembers.length);
+
+        const redDone = roomState.teams.red.finished || roomState.teams.red.eliminated;
+        const blueDone = roomState.teams.blue.finished || roomState.teams.blue.eliminated;
+
+        if (redDone && blueDone) {
+          roomState.phase = "ended";
+          const r = roomState.teams.red;
+          const b = roomState.teams.blue;
+          let resultMsg = "";
+          if (r.finished && !b.finished) {
+            resultMsg = `🏆 紅隊獲勝！紅隊成功抵達終點（${r.score} 分），藍隊未能抵達終點（${b.score} 分）。`;
+          } else if (b.finished && !r.finished) {
+            resultMsg = `🏆 藍隊獲勝！藍隊成功抵達終點（${b.score} 分），紅隊未能抵達終點（${r.score} 分）。`;
+          } else if (r.score > b.score) {
+            resultMsg = `🏆 紅隊以 ${r.score} 分擊敗藍隊 ${b.score} 分奪得冠軍！${r.finished ? "（雙方皆抵達終點）" : "（雙方皆未抵達終點，依分數勝出）"}`;
+          } else if (b.score > r.score) {
+            resultMsg = `🏆 藍隊以 ${b.score} 分擊敗紅隊 ${r.score} 分奪得冠軍！${b.finished ? "（雙方皆抵達終點）" : "（雙方皆未抵達終點，依分數勝出）"}`;
+          } else {
+            resultMsg = `🤝 雙方以 ${r.score} 分平手！`;
+          }
+          roomState.winnerText = resultMsg;
+          appendRoomLog(roomState, resultMsg);
+        } else {
+          // 若敵隊仍在進行中則換隊；否則由尚未結束的本隊繼續行動至結束
+          const enemyDone = enemyTeam === "red" ? redDone : blueDone;
+          roomState.activeTeam = enemyDone ? activeTeam : enemyTeam;
+          roomState.phase = "intel";
+        }
+
+        saveRoomToStore(roomState);
+        renderAll();
+        return;
+      }
+
+      // ===== 標準合作模式結算 =====
       const advMembers = getTeamMembers("adv");
       const leader = advMembers.length > 0 ? advMembers[roomState.advLeaderIdx % advMembers.length] : localState.playerName;
       const targetKey = (roomState.advChoices || {})[leader];
